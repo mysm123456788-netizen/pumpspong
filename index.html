@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PumpSponge • Official Meme Coin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bubbles"></div>
+
+  <header class="hero">
+    <div class="hero-overlay">
+      <h1 class="brand">PumpSponge</h1>
+      <p class="tagline">The funniest meme coin under the sea</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#buy">Buy PumpSponge</a>
+        <a class="btn ghost" href="#chart">Chart</a>
+        <a class="btn ghost" href="#community">Community</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="ticker" class="panel center">
+      <h2>Ticker</h2>
+      <div class="ticker">$PSNG</div>
+    </section>
+
+    <section id="contract" class="panel center">
+      <h2>Contract Address</h2>
+      <code class="contract-box">0xYOUR_CONTRACT_6666DRESS_HERE</code>
+      <div class="cta-row">
+        <button id="copyBtn" class="btn small">Copy</button>
+      </div>
+    </section>
+
+    <section id="gallery" class="panel">
+      <h2>Gallery</h2>
+      <div class="grid">
+        <figure class="card"><img src="assets/patrick_standing.png" alt="Patrick Standing"></figure>
+        <figure class="card"><img src="assets/patrick_capsule.png" alt="Patrick Capsule"></figure>
+        <figure class="card"><img src="assets/spongebob_chasing.png" alt="SpongeBob Chasing"></figure>
+      </div>
+    </section>
+
+    <section id="buy" class="panel center">
+      <h2>Where to Buy?</h2>
+      <p>Links coming soon.</p>
+      <a class="btn primary" href="#">Coming Soon</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Pump Fun is always the best</p>
+  </footer>
+
+  <script>
+    // Copy button logic
+    const copyBtn = document.getElementById('copyBtn');
+    copyBtn.addEventListener('click', () => {
+      const text = document.querySelector('.contract-box').innerText;
+      navigator.clipboard.writeText(text);
+      copyBtn.innerText = 'Copied!';
+      setTimeout(() => copyBtn.innerText = 'Copy', 1500);
+    });
+
+    // Bubble animation creation
+    const bubbles = document.querySelector('.bubbles');
+    for (let i = 0; i < 40; i++) {
+      const bubble = document.createElement('span');
+      bubble.classList.add('bubble');
+      bubble.style.left = Math.random() * 100 + 'vw';
+      bubble.style.animationDuration = 6 + Math.random() * 8 + 's';
+      bubble.style.opacity = Math.random();
+      bubble.style.width = bubble.style.height = 8 + Math.random() * 20 + 'px';
+      bubbles.appendChild(bubble);
+    }
+  </script>
+</body>
+</html>
